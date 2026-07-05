@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>SIEM Dashboard</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:10px;
+    border-bottom:1px solid #334155;
+    text-align:center;
+}
+
+th{
+    background:#2563eb;
+}
+
+.high{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🛡 SIEM Dashboard</h1>
+
+<div class="card">
+<h2>Total Alerts: {{ alerts|length }}</h2>
+</div>
+
+<div class="card">
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Attacker IP</th>
+<th>User</th>
+<th>Severity</th>
+<th>MITRE</th>
+<th>Threat</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+<td>{{ alert[0] }}</td>
+<td>{{ alert[1] }}</td>
+<td>{{ alert[2] }}</td>
+<td class="high">{{ alert[3] }}</td>
+<td>{{ alert[4] }}</td>
+<td>{{ alert[5] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>
